@@ -10,6 +10,7 @@ const response = await query(
     SUM(CASE WHEN cache_miss THEN egress_bytes ELSE 0 END) AS cache_miss_egress_bytes
   FROM
     retrieval_logs
+  WHERE DATE(timestamp) < DATE('now')
   GROUP BY
     client_address
   ORDER BY

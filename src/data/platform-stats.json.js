@@ -7,6 +7,7 @@ const response = await query(
     worker_ttfb,
     NTILE(100) OVER (ORDER BY worker_ttfb) AS percentile_rank
   FROM retrieval_logs
+  WHERE DATE(timestamp) < DATE('now')
 ),
 percentiles AS (
   SELECT
@@ -27,7 +28,8 @@ SELECT
   worker_ttfb_p99
 FROM
   retrieval_logs,
-  percentiles;
+  percentiles
+WHERE DATE(retrieval_logs.timestamp) < DATE('now');
 `,
   [],
 )

@@ -20,6 +20,7 @@ const response = await query(
     retrieval_logs
   WHERE
     client_address = $1
+    AND DATE(timestamp) < DATE('now')
   GROUP BY
     day, client_address
   ORDER BY

@@ -10,7 +10,8 @@ WITH retrieval_speeds AS (
         retrieval_logs
     WHERE
         cache_miss = 1 AND
-        fetch_ttlb > 0
+        fetch_ttlb > 0 AND
+        DATE(timestamp) < DATE('now')
 ),
 percentile_buckets AS (
   SELECT 
@@ -42,6 +43,7 @@ SELECT
     ) AS cache_miss_rsr
 FROM
     retrieval_logs rl
+WHERE DATE(rl.timestamp) < DATE('now')
 GROUP BY
     rl.owner_address
 ORDER BY

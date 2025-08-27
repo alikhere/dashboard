@@ -9,6 +9,7 @@ FROM
   retrieval_logs
 WHERE
  timestamp >= DATE('now', '-30 days')
+ AND timestamp < DATE('now')
  AND request_country_code IS NOT NULL
  AND request_country_code != "XX"
  AND request_country_code != "T1"
